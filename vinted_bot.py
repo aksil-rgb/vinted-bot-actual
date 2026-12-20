@@ -64,9 +64,8 @@ SKIP_WORDS = [
 ] + FAKE_WORDS
 # Une recherche = un bloc { }. Pour en ajouter une, copie le bloc ; pour en supprimer une, efface-le.
 SEARCHES = [
-    
     {
-        "name": "Nike Tech",
+        "name": "Nike Tech 10 €",
         "search_text": "nike tech",
         "brand": "nike",
         "price_from": 1,
@@ -81,10 +80,10 @@ SEARCHES = [
 ALL_SEARCHES = SEARCHES  # toutes les recherches du fichier
 SEARCHES = [s for s in ALL_SEARCHES if s.get("active", True)]  # seules les recherches actives tournent
 
-CYCLE_DELAY = (15, 30)    # pause entre deux tours complets (secondes) ; si Vinted bloque souvent, augmente-la
+CYCLE_DELAY = (90, 150)
 SEARCH_DELAY = (1, 3)     # pause entre deux recherches d'un même tour
-FIRST_BLOCK_PAUSE = 60    # pause initiale si Vinted bloque (1 min), doublée à chaque fois
-MAX_BLOCK_PAUSE = 600     # ...jusqu'à 10 min maximum
+FIRST_BLOCK_PAUSE = 600
+MAX_BLOCK_PAUSE = 3600
 PER_PAGE = 20             # annonces lues par recherche et par tour (plus c'est bas, plus c'est rapide)
 
 # Détection des bonnes affaires : le bot compare chaque nouvelle annonce au prix médian
